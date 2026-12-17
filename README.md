@@ -1,88 +1,94 @@
-<h1 align="center">Storegg App 🛒✨</h1>
-<br>
+<h1 align="center">Storegg App</h1>
 <p align="center">
-  <strong>Your Pocket Marketplace & Minigame Adventure</strong>
+  <strong>Cross-Platform Pocket Marketplace & Egg Minigame (Android, iOS & iPadOS)</strong>
 </p>
 
 ---
 
-## 🌟 Overview
+## Overview
 
-Welcome to **Storegg** — a unique mobile app that combines the excitement of a marketplace with the thrill of a minigame!  
-Browse a wide range of products, purchase items with in-game coins, and even resell them later. Short on coins? Just play the minigame to crack open some more!  
-It’s the perfect mix of shopping and fun, all in one place.
+**Storegg** is an Expo + React Native marketplace application paired with an egg-cracking coin minigame. Browse live products from the FakeStore API, filter by category or search query, buy items using your coin wallet, earn extra coins in the minigame, and manage or resell your inventory in **My Products**.
 
 ---
 
-## 🚀 Key Features
+## Key Features
 
-* **Effortless Browsing:** Switch between **list** and **grid** views for products.  
-* **Search & Discover:** Quickly find items with the built-in search bar.  
-* **Unique Coin System:** Use your **My Coins** balance to buy and sell products.  
-* **Fun Minigame:** Play the egg-cracking game to earn random amounts of coins (limited to five tokens per session).  
-* **Buy & Sell:** Purchase products with your coins and manage them in **My Products**. You can also resell items to refund your coins.  
-
----
-
-## 📸 Mockup Screenshots
-
-### 🏠 Home Page
-<p align="center">
-  <img src="https://i.imgur.com/PdSN03s.png" width="250">
-  <img src="https://i.imgur.com/dCYOYmm.png" width="250">
-</p>
-
-### 🥚 Minigame
-<p align="center">
-  <img src="https://i.imgur.com/NLJXAEh.png" width="250">
-  <img src="https://i.imgur.com/Pe0l9xg.png" width="250">
-</p>
-
-### 📦 My Products
-<p align="center">
-  <img src="https://i.imgur.com/Pn6JC1N.png" width="250">
-  <img src="https://i.imgur.com/LMEdkMf.png" width="250">
-</p>
+- **Responsive Cross-Device Layout:** Adapts automatically across compact Android phones, standard iPhones, foldables, and iPads (including multi-column grids, tablet split views, safe-area insets, and orientation changes).
+- **Marketplace Browsing:** Switch smoothly between responsive **Grid** (2–4 columns based on screen width) and **List** views, filter by category chips, pull to refresh, and search in real time.
+- **Product Detail & Image Zoom:** View ratings, descriptions, coin pricing, affordability indicators, and full-screen image zoom.
+- **Egg Minigame:** Spend session tokens (up to 5) to crack animated eggs and win Gold (+100), Silver (+50), or Bronze (+20) coin rewards with haptic feedback on mobile.
+- **Animated Splash Screen:** Custom 3D-styled launch splash screen (`AppSplashScreen`) with smooth multi-stage choreography across phones, tablets, and web.
+- **Inventory & Reselling:** Inspect owned products in **My Products**, track total collection value, and resell items for an instant coin refund.
+- **Profile & Wallet Overview:** Customize display name, username, email, bio, and avatar color, view wallet/activity stats, and reset demo sessions cleanly.
 
 ---
 
-## 🛠 Tech Stack
+## Architecture (Clean Frontend & Backend Separation)
 
-This project is an **Expo app** created with `create-expo-app`.
-
-| Category      | Tools / Frameworks |
-|:--------------|:-------------------|
-| **Platform**  | [Expo](https://expo.dev/) |
-| **Routing**   | [Expo Router](https://docs.expo.dev/router/introduction/) |
-| **Language**  | JavaScript / TypeScript |
+```text
+Storegg/
+├── app/                         # Thin Expo Router entry routes
+│   ├── _layout.tsx              # SafeAreaProvider, StoreProvider, Stack & BottomNavBar
+│   ├── index.tsx                # Home route
+│   ├── detail/[id].tsx          # Product detail route
+│   ├── minigame/index.tsx       # Minigame route
+│   ├── my-products/index.tsx    # Owned products route
+│   └── profile/index.tsx        # Profile route
+├── src/
+│   ├── constants/
+│   │   └── assets.ts            # Centralized static asset references
+│   ├── backend/                 # Data, API, domain services & persistence
+│   │   ├── api/                 # Axios HTTP client, endpoints, normalized ApiError
+│   │   ├── services/            # productService (TTL cache), walletService, minigameService, profileService
+│   │   ├── storage/             # Cross-platform wallet & profile state persistence
+│   │   └── types/               # Strict TypeScript domain models
+│   └── frontend/                # UI theme, responsive engine, hooks & components
+│       ├── components/
+│       │   ├── layout/          # Persistent safe-area BottomNavBar & AppSplashScreen
+│       │   ├── minigame/        # EggStage, TokenIndicator, PrizeLegend
+│       │   ├── products/        # ProductCard, CategoryFilter, ImageZoomModal, OwnedProductModal
+│       │   ├── profile/         # ProfileAvatar, ProfileStatCard, ProfileMenuItem, EditProfileModal
+│       │   └── ui/              # AppHeader, AppButton, CoinBadge, SearchBar, EmptyState, ConfirmModal, ScreenContainer
+│       ├── context/             # StoreContext connecting UI to backend services
+│       ├── hooks/               # useProducts, useProductDetail
+│       ├── screens/             # HomeScreen, ProductDetailScreen, MinigameScreen, MyProductsScreen, ProfileScreen
+│       ├── theme/               # Design tokens (COLORS, SPACING, RADIUS, TYPOGRAPHY, SHADOWS)
+│       └── utils/               # useResponsive(), currency formatting, haptics
+├── __tests__/                   # Jest unit tests for backend services
+└── assets/                      # Fonts and image assets
+```
 
 ---
 
-## 🚀 Get Started
+## Tech Stack
 
-Ready to dive in? Follow these steps to run the project locally:
+| Category | Tools / Frameworks |
+| :--- | :--- |
+| **Framework** | Expo SDK 58, React 19.3, React Native 0.88 |
+| **Routing** | Expo Router (~58) |
+| **Language** | TypeScript (strict mode) |
+| **Networking** | Axios + in-memory TTL product cache |
+| **Testing** | Jest + `jest-expo` |
+
+---
+
+## Getting Started
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) and npm installed  
-- [Expo Go](https://expo.dev/client) app on your mobile device (optional, for quick testing)  
-- **Android Studio** (for running the Android Emulator, if you don’t use a physical device)  
 
-### Installation
-1. **Clone this repository**
-   ```bash
-   git clone https://github.com/your-username/storegg-app.git
-   cd storegg-app
-   ```
-2. **Install dependencies:**
-   ```bash
-   npm install
-    ```
-3.  **Start the app:**
-    ```bash
-    npx expo start
-    ```
+- Node.js (v22.13+ recommended) and npm
+- Expo Go app on Android/iOS, or Android Studio / Xcode Simulator
 
-### Other Commands
-To reset the starter code, run:
+### Setup & Run
+
 ```bash
-npm run reset-project
+npm install
+npx expo start
+```
+
+### Verification Commands
+
+```bash
+npm run typecheck   # Strict TypeScript check (tsc --noEmit)
+npm test            # Run Jest unit tests
+```
