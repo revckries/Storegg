@@ -18,6 +18,7 @@ export function AppSplashScreen({ onFinish }: AppSplashScreenProps) {
   const artworkSize = Math.round(
     Math.min(Math.max(Math.min(width, height) * 0.44, 170), 260)
   );
+  const artworkRadius = Math.round(artworkSize * 0.24);
   const ambientOrbLarge = Math.round(Math.min(width, height) * 0.72);
   const ambientOrbSmall = Math.round(Math.min(width, height) * 0.52);
 
@@ -29,7 +30,7 @@ export function AppSplashScreen({ onFinish }: AppSplashScreenProps) {
   const artworkFloatY = useRef(new Animated.Value(0)).current;
 
   const auraScale = useRef(new Animated.Value(0.85)).current;
-  const auraOpacity = useRef(new Animated.Value(0.45)).current;
+  const auraOpacity = useRef(new Animated.Value(0.22)).current;
   const ambientPulse = useRef(new Animated.Value(0.95)).current;
 
   const titleOpacity = useRef(new Animated.Value(0)).current;
@@ -148,7 +149,7 @@ export function AppSplashScreen({ onFinish }: AppSplashScreenProps) {
             useNativeDriver: true,
           }),
           Animated.timing(auraOpacity, {
-            toValue: 0.42,
+            toValue: 0.22,
             duration: 0,
             useNativeDriver: true,
           }),
@@ -277,7 +278,7 @@ export function AppSplashScreen({ onFinish }: AppSplashScreenProps) {
               {
                 width: artworkSize,
                 height: artworkSize,
-                borderRadius: artworkSize / 2,
+                borderRadius: artworkRadius,
                 opacity: auraOpacity,
                 transform: [{ scale: auraScale }],
               },
@@ -290,7 +291,7 @@ export function AppSplashScreen({ onFinish }: AppSplashScreenProps) {
               {
                 width: artworkSize,
                 height: artworkSize,
-                borderRadius: artworkSize / 2,
+                borderRadius: artworkRadius,
                 opacity: artworkOpacity,
                 transform: [
                   { scale: artworkScale },
@@ -393,14 +394,13 @@ const styles = StyleSheet.create({
   },
   auraRing: {
     position: "absolute",
-    borderWidth: 2,
-    borderColor: "rgba(245, 158, 11, 0.55)",
-    backgroundColor: "rgba(245, 158, 11, 0.08)",
+    borderWidth: 1.5,
+    borderColor: "rgba(245, 158, 11, 0.45)",
+    backgroundColor: "rgba(245, 158, 11, 0.05)",
   },
   artworkFrame: {
     overflow: "hidden",
-    borderWidth: 1.5,
-    borderColor: "rgba(245, 158, 11, 0.35)",
+    borderWidth: 0,
     backgroundColor: COLORS.primary,
   },
   artworkImage: {
